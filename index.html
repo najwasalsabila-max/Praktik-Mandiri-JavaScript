@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kalkulator Wisata Aceh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="header">
+    <div class="badge">✦ Dinas Pariwisata Aceh</div>
+    <h1>Kalkulator <span>Wisata</span></h1>
+    <p>Hitung estimasi biaya perjalanan Anda ke Aceh</p>
+  </div>
+
+  <div class="card">
+
+    <div class="section-divider"><hr><span>Info Perjalanan</span><hr></div>
+
+    <div class="form-group">
+      <label class="field-label" for="paket">Pilih Paket Wisata</label>
+      <select id="paket">
+        <option value="">-- Pilih Paket --</option>
+        <option value="150000">Paket Dasar — Rp 150.000 / orang / hari</option>
+        <option value="250000">Paket Standar — Rp 250.000 / orang / hari</option>
+        <option value="400000">Paket Premium — Rp 400.000 / orang / hari</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="field-label" for="jumlah-orang">Jumlah Orang</label>
+      <input type="number" id="jumlah-orang" min="1" placeholder="Contoh: 3"/>
+    </div>
+
+    <div class="form-group">
+      <label class="field-label" for="lama-hari">Lama Menginap (Hari)</label>
+      <input type="number" id="lama-hari" min="1" placeholder="Contoh: 2"/>
+    </div>
+
+    <div class="section-divider"><hr><span>Layanan Tambahan</span><hr></div>
+
+    <fieldset style="margin: 15px 0; padding: 10px; border: 1px solid #ccc;">
+      <legend>Layanan Tambahan (Opsional):</legend>
+      <label>
+        <input type="checkbox" id="cek-asuransi" value="50000">
+        Asuransi Perjalanan (Rp 50.000 / orang)
+      </label><br>
+      <label>
+        <input type="checkbox" id="cek-fotografer" value="300000">
+        Fotografer (Rp 300.000 / hari) - <i>Min. 2 Hari</i>
+      </label>
+    </fieldset>
+
+    <div class="section-divider"><hr><span>Kode Promo</span><hr></div>
+
+    <div class="form-group">
+      <label class="field-label" for="kode-promo">Punya Kode Promo?</label>
+      <input type="text" id="kode-promo" placeholder="Masukkan kode di sini...">
+    </div>
+
+    <button class="btn-hitung" onclick="hitungEstimasi()">Hitung Estimasi 🧮</button>
+
+    <div class="error-msg" id="error-msg">⚠️ Mohon lengkapi semua kolom yang diperlukan.</div>
+
+    <div id="hasil-box">
+      <h3>🧾 Rincian Biaya</h3>
+      <div class="rincian-row">
+        <span class="label">Sub-total Tiket</span>
+        <span class="nilai" id="res-tiket">—</span>
+      </div>
+      <div class="rincian-row" id="row-res-asuransi" style="display:none">
+        <span class="label">Asuransi Perjalanan</span>
+        <span class="nilai" id="res-asuransi">—</span>
+      </div>
+      <div class="rincian-row" id="row-res-fotografer" style="display:none">
+        <span class="label">Fotografer Pribadi</span>
+        <span class="nilai" id="res-fotografer">—</span>
+      </div>
+      <div class="rincian-row" id="row-res-addon-total" style="display:none">
+        <span class="label">Sub-total Layanan Tambahan</span>
+        <span class="nilai" id="res-addon-total">—</span>
+      </div>
+      <div class="rincian-row diskon" id="row-res-promo" style="display:none">
+        <span class="label">Potongan Promo (ACEHHEBAT)</span>
+        <span class="nilai" id="res-promo">—</span>
+      </div>
+      <hr class="divider-hasil"/>
+      <div class="total-row">
+        <span class="label">TOTAL BAYAR</span>
+        <span class="nilai" id="res-total">Rp 0</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
